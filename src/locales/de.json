@@ -1,0 +1,56 @@
+{
+  "nav": [
+    "Start",
+    "Über mich",
+    "Projekte",
+    "Spielwiese"
+  ],
+  "contact": "Kontakt",
+  "cta": "Schreib mir",
+  "intro": "ich heiße",
+  "tags": [
+    "Teamarbeit",
+    "Grenzfälle"
+  ],
+  "role": "Entwickler · Scrum Master · Tester",
+  "status": "Reden wir über Software",
+  "headline": [
+    "Ich schreibe und teste Code",
+    "und unterstütze Teams."
+  ],
+  "about": "über mich!",
+  "hello": "so arbeite ich",
+  "bio": "Bei einer neuen Funktion stelle ich mir zwei Fragen. Was soll passieren, wenn alles klappt? Und was, wenn jemand zweimal klickt? Als Entwickler und Tester gehe ich beiden Fällen nach. Als Scrum Master helfe ich dem Team, Hindernisse zu erkennen und gemeinsam den nächsten Schritt zu finden.",
+  "captions": [
+    "2026",
+    "mein Arbeitsplatz"
+  ],
+  "skills": [
+    "Entwicklung",
+    "Scrum",
+    "Softwaretests",
+    "Moderation"
+  ],
+  "project": "Projekt",
+  "view": "Projekt ansehen",
+  "close": "Schließen",
+  "play": "Wähle eine Papierfarbe",
+  "reset": "Zurücksetzen",
+  "language": "Sprache",
+  "projects": {
+    "wordle": [
+      "Dir fehlt das gesuchte Wort mit fünf Buchstaben? Tippe auf die Glühbirne. Du bekommst eine Definition, ohne dass die Lösung verraten wird."
+    ],
+    "dev-cli": [
+      "Fünf Werkzeuge für dein Terminal. Schreibe semantische Commit-Nachrichten, erstelle READMEs, verwalte .env-Dateien, räume Projekte auf und teste APIs."
+    ]
+  },
+  "projectLinks": {
+    "wordle": "Wordle spielen",
+    "dev-cli": "Auf npm ansehen"
+  },
+  "imageAlt": {
+    "wordle": "Wordle mit einem Hinweis zur Wortbedeutung nach dem ersten Versuch",
+    "dev-cli": "Terminal mit den fünf Befehlen aus dev-cli --help"
+  }
+}

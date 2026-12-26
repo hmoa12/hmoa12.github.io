@@ -1,0 +1,56 @@
+{
+  "nav": [
+    "Home",
+    "About",
+    "Case study",
+    "Playground"
+  ],
+  "contact": "Contact",
+  "cta": "Contact me",
+  "intro": "my name is",
+  "tags": [
+    "Teamwork",
+    "Edge cases"
+  ],
+  "role": "Developer · Scrum Master · Tester",
+  "status": "Let’s talk software",
+  "headline": [
+    "I build and test software",
+    "and help teams collaborate."
+  ],
+  "about": "about me!",
+  "hello": "how I work",
+  "bio": "When I pick up a feature, I like to ask two questions. What should happen when everything goes right? And what if someone clicks twice? As a developer and tester, I follow both paths. As a Scrum Master, I help the team spot what’s getting in the way and decide what to try next.",
+  "captions": [
+    "2026",
+    "my workspace"
+  ],
+  "skills": [
+    "Development",
+    "Scrum",
+    "Software Testing",
+    "Facilitation"
+  ],
+  "project": "Project",
+  "view": "View project",
+  "close": "Close",
+  "play": "Pick a color for the paper",
+  "reset": "Reset",
+  "language": "Language",
+  "projects": {
+    "wordle": [
+      "Stuck on a five-letter word? Tap Hint to see its definition. You still get to figure out the word yourself."
+    ],
+    "dev-cli": [
+      "Five tools in one CLI. Write semantic commit messages, generate READMEs, manage .env files, clean up projects, and test APIs without leaving your terminal."
+    ]
+  },
+  "projectLinks": {
+    "wordle": "Play Wordle",
+    "dev-cli": "View on npm"
+  },
+  "imageAlt": {
+    "wordle": "Wordle showing a definition hint after the first guess",
+    "dev-cli": "Terminal showing the five commands available in dev-cli --help"
+  }
+}
