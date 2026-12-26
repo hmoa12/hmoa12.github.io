@@ -134,7 +134,9 @@ h1 span{letter-spacing:0;transform:scaleX(.88) scaleY(1.19)}
 :lang(de) .status span:last-child{left:71%}
 @media(max-width:720px){
 .intro,.label{font-size:2.4em}
-.tag{font-size:1.35em;top:7.7em}
+.tag{top:7.7em}
+.tag,.status span{font:600 1.944vw var(--mono);letter-spacing:.04em;text-transform:uppercase}
+.status span::after{display:none}
 h1{font-size:1.3em}
 .status{padding-top:4.5em;font-size:1.45em;letter-spacing:.04em}
 .status span:first-child,:lang(de) .status span:first-child{right:68%}
@@ -150,8 +152,8 @@ h1 span{width:max-content;transform:scaleX(.78) scaleY(1.19)}
 .status span:first-child,:lang(de) .status span:first-child{right:64%;white-space:nowrap}
 .status span:last-child,:lang(de) .status span:last-child{left:64%}
 @media(max-width:720px){
-.status span:first-child,:lang(de) .status span:first-child{right:39%;font-size:1.04em}
-.status span:last-child,:lang(de) .status span:last-child{left:68%;font-size:1.04em}
+.status span:first-child,:lang(de) .status span:first-child{right:39%}
+.status span:last-child,:lang(de) .status span:last-child{left:68%}
 }
 
 [data-project="wordle"] .preview{height:auto;aspect-ratio:920/780;bottom:auto;border:0}
