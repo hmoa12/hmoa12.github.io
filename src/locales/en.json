@@ -52,5 +52,44 @@
   "imageAlt": {
     "wordle": "Wordle showing a definition hint after the first guess",
     "dev-cli": "Terminal showing the five commands available in dev-cli --help"
-  }
+  },
+  "magnifier": "Drag to magnify. Tap the lens or press Escape to reset.",
+  "experience": "Work experience",
+  "timeline": [
+    {
+      "date": "09/2021 – 02/2024",
+      "company": "Incytel",
+      "location": "Tehran, Iran",
+      "website": "incytel.com",
+      "email": "info@incytel.com",
+      "role": "Scrum Master",
+      "description": "I introduced Scrum, facilitated Scrum events, and helped the team clear blockers. I also worked with the Product Owner to prioritize the backlog."
+    },
+    {
+      "date": "09/2021 – 02/2024",
+      "company": "Incytel",
+      "location": "Tehran, Iran",
+      "website": "incytel.com",
+      "email": "info@incytel.com",
+      "role": "QA Tester",
+      "description": "I wrote test plans and reports, tracked bugs, and worked with developers and product managers to improve usability."
+    },
+    {
+      "date": "9–12 June 2020",
+      "role": "Tech & Design Mentor",
+      "company": "Garage48",
+      "location": "Kabul, Afghanistan · Remote",
+      "website": "garage48.org",
+      "event": "Hack the Crisis Afghanistan",
+      "url": "https://garage48.org/events/hack-the-crisis-afghanistan",
+      "description": "I mentored junior hackathon participants remotely on technical and design decisions as they built projects to address COVID-19 challenges."
+    },
+    {
+      "date": "12/2018 – 03/2019",
+      "role": "Web Development Intern",
+      "company": "Kabul University",
+      "location": "Kabul, Afghanistan",
+      "description": "I built and maintained university web pages, added new features, and worked with the team to improve usability and performance."
+    }
+  ]
 }

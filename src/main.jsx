@@ -1,3 +1,4 @@
+import '@fontsource/ibm-plex-mono/400.css'
 import React,{useEffect,useRef,useState} from 'react'
 import {createRoot} from 'react-dom/client'
 import {Star,User,LayoutGrid,Diamond,Heart,ArrowUpRight,X} from 'lucide-react'
@@ -15,6 +16,87 @@ const ids=['home','about','projects','play']
 const icons=[Star,User,LayoutGrid,Diamond]
 const colors=['#ffce48','#16b57e','#fc609d','#3458dc']
 const photo=file=>import.meta.env.BASE_URL+'photos/'+file
+function About({t}){
+ const section=useRef(null)
+ const drag=useRef(null)
+ const [point,setPoint]=useState(null)
+ const sheet=<div className="about-sheet">
+   <div className="label">{t.about}</div>
+   <h3>{t.hello}</h3>
+   {p.photos.map((file,i)=><figure className={'taped a'+i} key={i}><img src={photo(file)} alt=""/><figcaption>{t.captions[i]}</figcaption></figure>)}
+   <p>{t.bio}</p>
+   <ol className="timeline" aria-label={t.experience}>
+     {t.timeline.map(({date,role,company,description,location,website,email,event,url},i)=>(
+       <li key={i}>
+         <span className="period">{date}</span>
+         <span className="track" aria-hidden="true">
+           <svg viewBox="0 0 20 100" preserveAspectRatio="none">
+             <path d="M10 0 C10 20 13 32 11 54 S9 82 10 100" fill="none" stroke="currentColor" strokeWidth="2.5" vectorEffect="non-scaling-stroke"/>
+           </svg>
+         </span>
+         <div>
+           <strong>{role} – {company}</strong>
+           <div className="work-location">{location}</div>
+           <div className="summary">{description}</div>
+           {(website || email || url) && <div className="work-links">
+             {website && <a href={'https://'+website} target="_blank" rel="noopener noreferrer">{website}</a>}
+             {email && <a href={'mailto:'+email}>{email}</a>}
+             {url && <a href={url} target="_blank" rel="noopener noreferrer">{event} ↗</a>}
+           </div>}
+         </div>
+       </li>
+     ))}
+   </ol>
+   <div className="skills">{t.skills.map((s,i)=><div key={s} style={{'--color':colors[i]}}><span>{s}</span><span>{['✨','🎨','🧩','👀'][i]}</span></div>)}</div>
+ </div>
+
+ function move(x,y){
+   const {width,height}=section.current.getBoundingClientRect()
+   setPoint({x:Math.max(28,Math.min(width-28,x)),y:Math.max(0,Math.min(height-50,y)),width})
+ }
+ function start(e){
+   if(!e.isPrimary || e.button!==0) return
+   const box=e.currentTarget.getBoundingClientRect()
+   drag.current={id:e.pointerId,startX:e.clientX,startY:e.clientY,x:e.clientX-box.left-box.width/2,y:e.clientY-box.top-box.height/2}
+   e.currentTarget.setPointerCapture(e.pointerId)
+ }
+ function track(e){
+   const offset=drag.current
+   if(!offset || offset.id!==e.pointerId) return
+   if(!offset.moved && Math.hypot(e.clientX-offset.startX,e.clientY-offset.startY)<4) return
+   offset.moved=true
+   const box=section.current.getBoundingClientRect()
+   move(e.clientX-box.left-offset.x,e.clientY-box.top-offset.y)
+ }
+ function key(e){
+   if(e.key==='Escape'||e.key==='Home') return setPoint(null)
+   const delta={ArrowLeft:[-16,0],ArrowRight:[16,0],ArrowUp:[0,-16],ArrowDown:[0,16]}[e.key]
+   if(!delta) return
+   e.preventDefault()
+   const box=section.current.getBoundingClientRect()
+   const lens=e.currentTarget.getBoundingClientRect()
+   move(lens.left+lens.width/2-box.left+delta[0],lens.top+lens.height/2-box.top+delta[1])
+ }
+ useEffect(()=>{
+   const reset=()=>setPoint(null)
+   window.addEventListener('resize',reset)
+   return ()=>window.removeEventListener('resize',reset)
+ },[])
+ return <section id="about" ref={section}>
+   {sheet}
+   <div className="lens-anchor" style={point?{left:point.x,top:point.y}:undefined}>
+     <button type="button" className={'lens'+(point?' moved':'')} title={t.magnifier} aria-label={t.magnifier}
+       onPointerDown={start} onPointerMove={track} onLostPointerCapture={()=>{drag.current=null}}
+       onPointerUp={e=>{if(e.pointerId===drag.current?.id&&!drag.current.moved) setPoint(null)}} onKeyDown={key}
+       onClick={e=>{if(e.detail===0) point?setPoint(null):move(section.current.clientWidth/2,section.current.clientHeight*.35)}}>
+       <span aria-hidden="true">✦</span>
+     </button>
+     {point&&<div className="lens-view" inert aria-hidden="true">
+       <div style={{width:point.width,transform:'scale(2) translate('+(-point.x)+'px,'+(-point.y)+'px)'}}>{sheet}</div>
+     </div>}
+   </div>
+ </section>
+}
 function App(){
  const [lang,setLang]=useState(localStorage.getItem('language')==='de'?'de':'en')
  const [active,setActive]=useState(0)
@@ -73,13 +155,7 @@ function App(){
    <h2>{t.headline[0]} <i className="target"/><br/>{t.headline[1]} <i className="flower">✿</i></h2>
    <a className="cta" href={mail}><ArrowUpRight/>{t.cta}</a>
  </section>
- <section id="about">
-   <div className="label">{t.about}</div>
-   <h3>{t.hello}</h3>
-   {p.photos.map((file,i)=><figure className={'taped a'+i} key={i}><img src={photo(file)} alt=""/><figcaption>{t.captions[i]}</figcaption></figure>)}
-   <p>{t.bio}</p>
-   <div className="skills">{t.skills.map((s,i)=><div key={s} style={{'--color':colors[i]}}><span>{s}</span><span>{['✨','🎨','🧩','👀'][i]}</span></div>)}</div>
- </section>
+ <About t={t}/>
  <section id="projects">
    <div className="folders" role="group" aria-label={t.nav[2]}>
      {p.projects.map(({id,color},i)=><button key={id} className="tab" style={{backgroundColor:color}}
@@ -101,7 +177,7 @@ function App(){
  </article>
  </section>
  <section id="play"><h3>{t.nav[3]}</h3><p>{t.play}</p>
- {['#fff1c8','#d3f2e7','#ffe1ec','#e2ebff',''].map((c,i)=><button key={i} aria-label={c?t.play+' '+(i+1):t.reset} style={{background:colors[i]}} onClick={()=>document.body.style.backgroundColor=c}>{c?'':t.reset}</button>)}
+ {['#fff1c8','#d3f2e7','#ffe1ec','#e2ebff',''].map((c,i)=><button key={i} aria-label={c?t.play+' '+(i+1):t.reset} style={{background:colors[i]}} onClick={()=>{document.body.style.backgroundColor=c;document.body.style.setProperty('--paper',c)}}>{c?'':t.reset}</button>)}
  </section>
  <footer><a href={mail}>{p.email} ↗</a></footer>
  </main>

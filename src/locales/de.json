@@ -52,5 +52,44 @@
   "imageAlt": {
     "wordle": "Wordle mit einem Hinweis zur Wortbedeutung nach dem ersten Versuch",
     "dev-cli": "Terminal mit den fünf Befehlen aus dev-cli --help"
-  }
+  },
+  "magnifier": "Zum Vergrößern ziehen. Zum Zurücksetzen die Lupe antippen oder Escape drücken.",
+  "experience": "Berufserfahrung",
+  "timeline": [
+    {
+      "date": "09/2021 – 02/2024",
+      "company": "Incytel",
+      "location": "Teheran, Iran",
+      "website": "incytel.com",
+      "email": "info@incytel.com",
+      "role": "Scrum Master",
+      "description": "Ich führte Scrum ein, moderierte die Scrum-Events und half dem Team, Hindernisse zu beseitigen. Gemeinsam mit dem Product Owner priorisierte ich das Backlog."
+    },
+    {
+      "date": "09/2021 – 02/2024",
+      "company": "Incytel",
+      "location": "Teheran, Iran",
+      "website": "incytel.com",
+      "email": "info@incytel.com",
+      "role": "QA-Tester",
+      "description": "Ich erstellte Testpläne und Berichte, dokumentierte Fehler und verfolgte sie nach. Mit dem Entwicklungs- und Produktteam verbesserte ich die Benutzerfreundlichkeit."
+    },
+    {
+      "date": "9.–12. Juni 2020",
+      "role": "Tech- und Design-Mentor",
+      "company": "Garage48",
+      "location": "Kabul, Afghanistan · Remote",
+      "website": "garage48.org",
+      "event": "Hack the Crisis Afghanistan",
+      "url": "https://garage48.org/events/hack-the-crisis-afghanistan",
+      "description": "Beim Hackathon unterstützte ich Nachwuchsteams aus der Ferne bei technischen und gestalterischen Fragen zu ihren Projekten gegen die Folgen der Pandemie."
+    },
+    {
+      "date": "12/2018 – 03/2019",
+      "role": "Praktikant für Webentwicklung",
+      "company": "Universität Kabul",
+      "location": "Kabul, Afghanistan",
+      "description": "Ich entwickelte und pflegte Webseiten der Universität und setzte neue Funktionen um. Gemeinsam mit dem Team verbesserte ich die Bedienbarkeit und die Ladezeiten."
+    }
+  ]
 }
